@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw
 import numpy as np
-import wave
+import wave, sys
 
 # Image Variables
 RESOLUTION = (1920, 1080)
@@ -13,7 +13,7 @@ LINE_WIDTH = 10
 LINE_MARGIN = 20
 
 # Audio Constants
-AUDIO_FILE = 'C:\\Users\\iONSZ\\Music\\Peyton Willey\\the sakura album\\- EXTRA STUFF -\\Cover (TETO - LOVE GOOD TIME)\\LOVE GOOD TIME (Kasane Edition).wav'
+AUDIO_FILE = sys.argv[1]
 AUDIO_OBJECT = wave.open(AUDIO_FILE, 'rb')
 SAMPLE_RATE = AUDIO_OBJECT.getframerate()
 LENGTH = AUDIO_OBJECT.getnframes()
@@ -22,7 +22,7 @@ SAMPLES_PER_FRAME = SAMPLE_RATE//FRAME_RATE
 # Get Audio Peaks
 AMPLITUDES = AUDIO_OBJECT.readframes(LENGTH)
 SIGNAL_ARRAY = np.frombuffer(AMPLITUDES, dtype=np.int16)
-MAX_VALUE = 32768
+MAX_VALUE = 32768  # probably hardcoded for 16-bit audio, may need changing (32768 is half of 2^16, so it would be the max value for an unsigned 16 bit integer)
 l_channel = SIGNAL_ARRAY[0::2]
 times = np.linspace(0, LENGTH/SAMPLE_RATE, num=LENGTH)
 
